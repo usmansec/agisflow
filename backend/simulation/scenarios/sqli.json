@@ -1,0 +1,33 @@
+{
+  "id": "sqli",
+  "name": "SQL Injection",
+  "description": "Compare query construction with parameter binding.",
+  "sample_payload": "' OR '1'='1",
+  "defenses": [
+    "waf",
+    "parameterized"
+  ],
+  "code_samples": {
+    "vulnerable": "query = combine(query_template, search_text)",
+    "fixed": "rows = db.execute(\"SELECT name FROM demo_items WHERE name = ?\", (search_text,))"
+  },
+  "normal_input": "Fern",
+  "lesson": [
+    "Search text and query instructions serve different purposes.",
+    "Binding the search value keeps it separate from the query."
+  ],
+  "payload_parts": [
+    {
+      "text": "'",
+      "explanation": "A quote marks the edge of a text value in the simulated query."
+    },
+    {
+      "text": "OR",
+      "explanation": "This word introduces an alternative condition."
+    },
+    {
+      "text": "'1'='1",
+      "explanation": "These matching values make the example condition true."
+    }
+  ]
+}

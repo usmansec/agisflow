@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · AegisFlow</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="entry grid">
+  <main class="card">
+    <div class="brand flex items-center"><svg class="brand-symbol" aria-hidden="true" viewBox="0 0 36 36"><path d="M3 29 15 7h6L9 29zM17 22l5-9 11 16h-8z" fill="currentColor"/></svg>AegisFlow</div>
+    <p class="tagline">Explore how web defenses work.</p>
+    <h1>Log in</h1>
+    <p id="notice" role="status"></p>
+    <form id="login" method="post" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <div class="control flex">
+          <input id="username" name="username" type="text" autocomplete="username" required aria-invalid="false" aria-describedby="username-error">
+        </div>
+        <p class="error" id="username-error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="control flex">
+          <input id="password" name="password" type="password" autocomplete="current-password" required aria-invalid="false" aria-describedby="password-error">
+          <button type="button" data-toggle="password" aria-controls="password" aria-label="Show password">Show</button>
+        </div>
+        <p class="error" id="password-error" aria-live="polite"></p>
+      </div>
+      <p class="error" id="form-error" role="alert" tabindex="-1"></p>
+      <button class="primary w-full" type="submit" disabled>Log in</button>
+    </form>
+    <noscript>Enable JavaScript to use this form.</noscript>
+    <footer>New here? <a href="/signup">Sign up</a></footer>
+  </main>
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

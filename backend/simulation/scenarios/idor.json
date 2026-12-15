@@ -1,0 +1,28 @@
+{
+  "id": "idor",
+  "name": "IDOR",
+  "description": "Check ownership before returning an order.",
+  "sample_payload": "/orders/102",
+  "defenses": [
+    "rbac"
+  ],
+  "code_samples": {
+    "vulnerable": "return orders.lookup(requested_id)",
+    "fixed": "return orders.for_owner(current_user.id).lookup(requested_id)"
+  },
+  "normal_input": "/orders/101",
+  "lesson": [
+    "Knowing an order number does not grant access.",
+    "Check who owns the order before returning it."
+  ],
+  "payload_parts": [
+    {
+      "text": "/orders/",
+      "explanation": "This path asks the application for an order."
+    },
+    {
+      "text": "102",
+      "explanation": "This fictional order belongs to Rowan. The signed-in visitor owns order 101."
+    }
+  ]
+}

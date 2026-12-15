@@ -1,0 +1,33 @@
+{
+  "id": "xss",
+  "name": "Stored XSS",
+  "description": "Follow a saved comment back to the browser.",
+  "sample_payload": "<script type=\"text/plain\">alert(\"demo\")</script>",
+  "defenses": [
+    "waf",
+    "output_encoding"
+  ],
+  "code_samples": {
+    "vulnerable": "commentView.renderMarkup(savedComment)",
+    "fixed": "commentView.textContent = savedComment"
+  },
+  "normal_input": "Thanks for the notebook!",
+  "lesson": [
+    "A saved comment can reach another reader.",
+    "Encode comments when displaying them so the browser shows text."
+  ],
+  "payload_parts": [
+    {
+      "text": "<script type=\"text/plain\">",
+      "explanation": "This opening tag marks the start of the inert demonstration."
+    },
+    {
+      "text": "alert(\"demo\")",
+      "explanation": "This sample represents a browser action. The simulator displays it as text."
+    },
+    {
+      "text": "</script>",
+      "explanation": "This marks the end of the sample element."
+    }
+  ]
+}

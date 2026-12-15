@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+argon2-cffi
+pydantic[email]>=2
+python-dotenv
+itsdangerous
+pytest
+httpx
